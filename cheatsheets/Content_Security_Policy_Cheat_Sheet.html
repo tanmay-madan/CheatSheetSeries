@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/WebSite_Favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -53,7 +53,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3418,6 +3418,34 @@
   
   
     <li class="md-nav__item">
+      <a href="Observability_and_Telemetry_Pipeline_Security_Cheat_Sheet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability and Telemetry Pipeline Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="PHP_Configuration_Cheat_Sheet.html" class="md-nav__link">
         
   
@@ -3818,6 +3846,34 @@
     
   
     SQL Injection Prevention
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="SSH_Security_Cheat_Sheet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSH Security
   
 
     
@@ -5749,10 +5805,10 @@
 <li>There is no need for other websites to frame the website.</li>
 <li>There are no form-submissions to external websites.</li>
 </ul>
-<div class="highlight"><pre><span></span><code>Content-Security-Policy: default-src 'self'; frame-ancestors 'self'; form-action 'self';
+<div class="highlight"><pre><span></span><code>Content-Security-Policy: default-src 'self'; frame-ancestors 'self'; form-action 'self';
 </code></pre></div>
 <p>To tighten further, one can apply the following:</p>
-<div class="highlight"><pre><span></span><code>Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; frame-ancestors 'self'; form-action 'self';
+<div class="highlight"><pre><span></span><code>Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; frame-ancestors 'self'; form-action 'self';
 </code></pre></div>
 <p>This policy allows images, scripts, AJAX, and CSS from the same origin and does not allow any other resources to load (e.g., object, frame, media, etc.).</p>
 <h3 id="upgrading-insecure-requests">Upgrading insecure requests<a class="headerlink" href="#upgrading-insecure-requests" title="Permanent link">&para;</a></h3>
@@ -5762,15 +5818,15 @@
 <h3 id="preventing-framing-attacks-clickjacking-cross-site-leaks">Preventing framing attacks (clickjacking, cross-site leaks)<a class="headerlink" href="#preventing-framing-attacks-clickjacking-cross-site-leaks" title="Permanent link">&para;</a></h3>
 <ul>
 <li>To prevent all framing of your content use:<ul>
-<li><code>Content-Security-Policy: frame-ancestors 'none';</code></li>
+<li><code>Content-Security-Policy: frame-ancestors 'none';</code></li>
 </ul>
 </li>
 <li>To allow for the site itself, use:<ul>
-<li><code>Content-Security-Policy: frame-ancestors 'self';</code></li>
+<li><code>Content-Security-Policy: frame-ancestors 'self';</code></li>
 </ul>
 </li>
 <li>To allow for trusted domain, do the following:<ul>
-<li><code>Content-Security-Policy: frame-ancestors trusted.com;</code></li>
+<li><code>Content-Security-Policy: frame-ancestors trusted.com;</code></li>
 </ul>
 </li>
 </ul>
@@ -5789,7 +5845,7 @@
 <div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">button</span> <span class="na">id</span><span class="o">=</span><span class="s">"button1"</span> <span class="na">onclick</span><span class="o">=</span><span class="s">"doSomething()"</span><span class="p">&gt;</span>
 </code></pre></div>
 <p>This should be replaced by <code>addEventListener</code> calls:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"button1"</span><span class="p">).</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'click'</span><span class="p">,</span><span class="w"> </span><span class="nx">doSomething</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"button1"</span><span class="p">).</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'click'</span><span class="p">,</span><span class="w"> </span><span class="nx">doSomething</span><span class="p">);</span>
 </code></pre></div>
 <h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
 <ul>

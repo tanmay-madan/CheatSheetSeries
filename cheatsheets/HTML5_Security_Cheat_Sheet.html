@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/WebSite_Favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -53,7 +53,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3167,6 +3167,34 @@
   
   
     <li class="md-nav__item">
+      <a href="Observability_and_Telemetry_Pipeline_Security_Cheat_Sheet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability and Telemetry Pipeline Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="PHP_Configuration_Cheat_Sheet.html" class="md-nav__link">
         
   
@@ -3567,6 +3595,34 @@
     
   
     SQL Injection Prevention
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="SSH_Security_Cheat_Sheet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSH Security
   
 
     
@@ -5042,13 +5098,9 @@
 </ul>
 <h3 id="cross-origin-resource-sharing">Cross Origin Resource Sharing<a class="headerlink" href="#cross-origin-resource-sharing" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Validate URLs passed to <code>XMLHttpRequest.open</code>. Current browsers allow these URLs to be cross domain; this behavior can lead to code injection by a remote attacker. Pay extra attention to absolute URLs.</li>
-<li>Ensure that URLs responding with <code>Access-Control-Allow-Origin: *</code> do not include any sensitive content or information that might aid attacker in further attacks. Use the <code>Access-Control-Allow-Origin</code> header only on chosen URLs that need to be accessed cross-domain. Don't use the header for the whole domain.</li>
-<li>Allow only selected, trusted domains in the <code>Access-Control-Allow-Origin</code> header. Prefer allowing specific domains over blocking or allowing any domain (do not use <code>*</code> wildcard nor blindly return the <code>Origin</code> header content without any checks).</li>
-<li>Keep in mind that CORS does not prevent the requested data from going to an unauthorized location. It's still important for the server to perform usual <a href="Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html">CSRF</a> prevention.</li>
-<li>While the <a href="https://fetch.spec.whatwg.org/#http-cors-protocol">Fetch Standard</a> recommends a pre-flight request with the <code>OPTIONS</code> verb, current implementations might not perform this request, so it's important that "ordinary" (<code>GET</code> and <code>POST</code>) requests perform any access control necessary.</li>
-<li>Discard requests received over plain HTTP with HTTPS origins to prevent mixed content bugs.</li>
-<li>Don't rely only on the Origin header for Access Control checks. Browser always sends this header in CORS requests, but may be spoofed outside the browser. Application-level protocols should be used to protect sensitive data.</li>
+<li>Validate URLs passed to <code>XMLHttpRequest.open</code> and <code>fetch</code>. Current browsers allow these URLs to be cross domain; this behavior can lead to code injection by a remote attacker. Pay extra attention to absolute URLs.</li>
+<li>Browsers send some cross-origin requests, such as <code>GET</code> and form <code>POST</code>, without a preflight, so the server processes them even when the calling page can't read the response (<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#simple_requests">MDN: Simple requests</a>). Perform any access control necessary on every request, not only on ones that were preflighted.</li>
+<li>For choosing which origins to allow, credentials, and caching headers, see the <a href="CORS_Security_Cheat_Sheet.html">CORS Security Cheat Sheet</a>.</li>
 </ul>
 <h3 id="websockets">WebSockets<a class="headerlink" href="#websockets" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5140,7 +5192,7 @@
 <p>It is possible to have a <a href="https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-sandbox">fine-grained control</a> over <code>iframe</code> capabilities using the value of the <code>sandbox</code> attribute.</p>
 <ul>
 <li>In old versions of user agents where this feature is not supported, this attribute will be ignored. Use this feature as an additional layer of protection or check if the browser supports sandboxed frames and only show the untrusted content if supported.</li>
-<li>Apart from this attribute, to prevent Clickjacking attacks and unsolicited framing it is encouraged to use the header <code>X-Frame-Options</code> which supports the <code>deny</code> and <code>same-origin</code> values. Other solutions like framebusting <code>if(window!==window.top) { window.top.location=location;}</code> are not recommended.</li>
+<li>Apart from this attribute, to prevent Clickjacking attacks and unsolicited framing it is encouraged to use the header <code>X-Frame-Options</code> with the value <code>DENY</code> or <code>SAMEORIGIN</code>, or the CSP <code>frame-ancestors</code> directive (see the <a href="Clickjacking_Defense_Cheat_Sheet.html">Clickjacking Defense Cheat Sheet</a>). Browsers <a href="https://html.spec.whatwg.org/multipage/speculative-loading.html#the-x-frame-options-header">ignore any other <code>X-Frame-Options</code> value</a>, including <code>same-origin</code>, and allow the page to be framed. Other solutions like framebusting <code>if(window!==window.top) { window.top.location=location;}</code> are not recommended.</li>
 </ul>
 <h2 id="credential-and-personally-identifiable-information-pii-input-hints">Credential and Personally Identifiable Information (PII) Input hints<a class="headerlink" href="#credential-and-personally-identifiable-information-pii-input-hints" title="Permanent link">&para;</a></h2>
 <p>Form attributes provide input and autofill hints; they are not a guarantee that the browser will avoid storing sensitive values.</p>

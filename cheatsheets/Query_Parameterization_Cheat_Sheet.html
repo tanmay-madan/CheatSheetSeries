@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/WebSite_Favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -53,7 +53,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2910,6 +2910,34 @@
   
   
     <li class="md-nav__item">
+      <a href="Observability_and_Telemetry_Pipeline_Security_Cheat_Sheet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability and Telemetry Pipeline Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="PHP_Configuration_Cheat_Sheet.html" class="md-nav__link">
         
   
@@ -3618,6 +3646,34 @@
     
   
     SQL Injection Prevention
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="SSH_Security_Cheat_Sheet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSH Security
   
 
     
@@ -5186,13 +5242,13 @@
 <div class="highlight"><pre><span></span><code><span class="c1">## Create</span>
 <span class="no">Project</span><span class="o">.</span><span class="n">create!</span><span class="p">(</span><span class="ss">:name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">'owasp'</span><span class="p">)</span>
 <span class="c1">## Read</span>
-<span class="no">Project</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="ss">:conditions</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s2">"name = ?"</span><span class="p">,</span><span class="w"> </span><span class="nb">name</span><span class="p">)</span>
-<span class="no">Project</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="ss">:conditions</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="ss">:name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">name</span><span class="w"> </span><span class="p">})</span>
+<span class="no">Project</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="s2">"name = ?"</span><span class="p">,</span><span class="w"> </span><span class="nb">name</span><span class="p">)</span>
+<span class="no">Project</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="ss">:name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">name</span><span class="p">)</span>
 <span class="no">Project</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="s2">"name = :name"</span><span class="p">,</span><span class="w"> </span><span class="ss">:name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">name</span><span class="p">)</span>
 <span class="c1">## Update</span>
-<span class="n">project</span><span class="o">.</span><span class="n">update_attributes</span><span class="p">(</span><span class="ss">:name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">'owasp'</span><span class="p">)</span>
+<span class="n">project</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="ss">:name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">'owasp'</span><span class="p">)</span>
 <span class="c1">## Delete</span>
-<span class="no">Project</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="ss">:name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">'name'</span><span class="p">)</span>
+<span class="no">Project</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="ss">:name</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">name</span><span class="p">)</span><span class="o">.</span><span class="n">delete_all</span>
 </code></pre></div>
 <h4 id="using-ruby-built-in-feature">Using Ruby built-in feature<a class="headerlink" href="#using-ruby-built-in-feature" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="n">insert_new_user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">db</span><span class="o">.</span><span class="n">prepare</span><span class="w"> </span><span class="s2">"INSERT INTO users (name, age, gender) VALUES (?, ? ,?)"</span>
@@ -5220,7 +5276,7 @@
 <div class="highlight"><pre><span></span><code><span class="c1">// Input from CLI args but could be anything</span>
 <span class="kd">let</span><span class="w"> </span><span class="n">username</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">env</span><span class="p">::</span><span class="n">args</span><span class="p">().</span><span class="n">last</span><span class="p">().</span><span class="n">unwrap</span><span class="p">();</span>
 
-<span class="c1">// Using build-in macros (compile time checks)</span>
+<span class="c1">// Using built-in macros (compile time checks)</span>
 <span class="kd">let</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sqlx</span><span class="p">::</span><span class="n">query_as</span><span class="o">!</span><span class="p">(</span>
 <span class="w">        </span><span class="n">User</span><span class="p">,</span>
 <span class="w">        </span><span class="s">"SELECT * FROM users WHERE name = ?"</span><span class="p">,</span>

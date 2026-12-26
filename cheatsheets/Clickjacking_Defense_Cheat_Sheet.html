@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/WebSite_Favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -53,7 +53,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3223,6 +3223,34 @@
   
   
     <li class="md-nav__item">
+      <a href="Observability_and_Telemetry_Pipeline_Security_Cheat_Sheet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observability and Telemetry Pipeline Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="PHP_Configuration_Cheat_Sheet.html" class="md-nav__link">
         
   
@@ -3623,6 +3651,34 @@
     
   
     SQL Injection Prevention
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="SSH_Security_Cheat_Sheet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSH Security
   
 
     
@@ -5207,7 +5263,7 @@
 <li><strong>Problems with multi-domain sites</strong>: The current implementation does not allow the website administrator to provide a list of domains that are allowed to frame the page. While listing allowed domains can be dangerous, in some cases a website administrator might have no choice but to use more than one hostname.</li>
 <li><strong>ALLOW-FROM browser support</strong>: The ALLOW-FROM option is obsolete and no longer works in modern browsers. BE CAREFUL ABOUT DEPENDING ON ALLOW-FROM. If you apply it and the browser does not support it, then you will have NO clickjacking defense in place.</li>
 <li><strong>Multiple options not supported</strong>: There is no way to allow the current site and a third-party site to frame the same response. Browsers only honor one X-Frame-Options header and only one value on that header.</li>
-<li><strong>Nested Frames don't work with SAMEORIGIN and ALLOW-FROM</strong>: In the following situation, the <code>http://framed.invalid/child</code> frame does not load because ALLOW-FROM applies to the top-level browsing context, not that of the immediate parent. The solution is to use ALLOW-FROM in both the parent and child frames (but this prevents the child frame loading if the <code>//framed.invalid/parent</code> page is loaded as the top level document).</li>
+<li><strong>For nested frames, <code>SAMEORIGIN</code> requires <a href="https://html.spec.whatwg.org/multipage/speculative-loading.html#the-x-frame-options-header">every ancestor</a> to share the child's origin.</strong> In the diagram, the parent and child share an origin. The browser blocks the child because the top-level page at <code>https://friendlysite.invalid</code> has a different origin. Modern browsers ignore <code>ALLOW-FROM</code>. If you trust both origins to frame the child, send <code>Content-Security-Policy: frame-ancestors 'self' https://friendlysite.invalid</code> on the child's response. The browser <a href="https://w3c.github.io/webappsec-csp/#frame-ancestors-navigation-response">checks every ancestor</a> against this list.</li>
 </ul>
 <p><img alt="NestedFrames" src="../assets/Clickjacking_Defense_Cheat_Sheet_NestedFrames.png" /></p>
 <ul>
